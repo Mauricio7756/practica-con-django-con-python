@@ -1,0 +1,83 @@
+{% extends 'base_auth_3d.html' %}
+{% load i18n %}
+
+{% block root_vars %}
+--auth-bg-a: rgba(37, 99, 235, 0.25);
+--auth-bg-b: rgba(6, 182, 212, 0.18);
+--auth-orb-a: rgba(37, 99, 235, 0.5);
+--auth-orb-b: rgba(6, 182, 212, 0.45);
+--auth-border-rgb: 56, 189, 248;
+--auth-glow-rgb: 56, 189, 248;
+--auth-line-start: #38bdf8;
+--auth-line-mid: #a855f7;
+{% endblock %}
+
+{% block card_id %}register-card{% endblock %}
+{% block card_border %}border-b-cyan-600/20{% endblock %}
+{% block auth_footer %}© 2026 {% trans "Master Inventory | Tech Pro System" %}{% endblock %}
+
+{% block auth_content %}
+<div class="mb-10 text-center">
+    <div class="inline-flex items-center justify-center w-20 h-20 rounded-full bg-cyan-600/20 mb-4 border-2 border-cyan-500/30">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 text-cyan-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z" />
+        </svg>
+    </div>
+    <h1 class="text-3xl font-black uppercase italic tracking-tighter">
+        <span class="text-cyan-400">{% trans "Crear" %}</span> {% trans "Cuenta" %}
+    </h1>
+    <p class="text-[10px] font-mono tracking-[0.4em] text-slate-500 mt-1 uppercase">
+        {% trans "Registro de Nuevo Usuario" %}
+    </p>
+
+</div>
+
+{% if messages %}
+    {% for message in messages %}
+    <div class="mb-4 p-4 bg-{% if message.tags == 'error' %}red{% else %}green{% endif %}-900/30 border border-{% if message.tags == 'error' %}red{% else %}green{% endif %}-700 rounded-xl text-{% if message.tags == 'error' %}red{% else %}green{% endif %}-400 text-sm">
+        {{ message }}
+    </div>
+    {% endfor %}
+{% endif %}
+
+<form method="post" id="rig-form" class="space-y-5">
+    {% csrf_token %}
+
+    <div id="django-as-p-wrapper">
+        {{ form.as_p }}
+    </div>
+
+    <button type="submit" 
+        class="w-full group relative bg-gradient-to-r from-cyan-600 to-blue-600 text-white font-black py-4 rounded-2xl flex items-center justify-center gap-3 transition-all hover:from-cyan-500 hover:to-blue-500 hover:scale-[1.02] active:scale-95 uppercase tracking-tighter shadow-xl shadow-cyan-600/20">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" />
+        </svg>
+        <span>{% trans "Crear Cuenta" %}</span>
+    </button>
+</form>
+
+<div class="relative my-6">
+    <div class="absolute inset-0 flex items-center">
+        <div class="w-full border-t border-slate-700"></div>
+    </div>
+    <div class="relative flex justify-center text-xs uppercase">
+        <span class="bg-slate-900 px-2 text-slate-500 font-mono">o</span>
+    </div>
+</div>
+
+<div class="text-center">
+    <p class="text-sm text-slate-400 mb-3">{% trans "¿Ya tienes una cuenta?" %}</p>
+    <a href="{% url 'login' %}" 
+       class="inline-flex items-center gap-2 text-cyan-400 hover:text-cyan-300 font-semibold transition-colors group">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 transition-transform group-hover:-translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M11 17l-5-5m0 0l5-5m-5 5h12" />
+        </svg>
+        <span>{% trans "Iniciar Sesión" %}</span>
+    </a>
+</div>
+{% endblock %}
+
+{% block auth_scripts %}
+{% include 'includes/auth_form_as_p_styles.html' with wrapper_id='django-as-p-wrapper' input_selector='input[type="text"], input[type="email"], input[type="password"]' %}
+{% include 'includes/auth_3d_tilt.html' with card_id='register-card' %}
+{% endblock %}

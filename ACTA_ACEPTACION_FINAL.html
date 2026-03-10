@@ -1,0 +1,42 @@
+<!-- markdownlint-disable MD022 MD032 -->
+<h1 id="acta-corta-de-aceptación-final">Acta Corta de Aceptación
+Final</h1>
+<p>Fecha: 22/02/2026<br />
+Proyecto: Master Inventory<br />
+Alcance: Cierre operativo i18n + autenticación + recuperación +
+herramienta email staff</p>
+<h2 id="resultado">Resultado</h2>
+<ul>
+<li>Estado final: APROBADO</li>
+<li>Riesgo residual: Bajo</li>
+<li>Incidencias bloqueantes: Ninguna</li>
+</ul>
+<h2 id="verificación-ejecutada">Verificación ejecutada</h2>
+<ul>
+<li>Integridad del proyecto: <code>python manage.py check</code> -&gt;
+OK (sin issues)</li>
+<li>Smoke funcional final:
+<ul>
+<li>Comando:
+<code>python manage.py test empleados_mike.tests.AuthFlowTests empleados_mike.tests.UserRegistrationAndPasswordResetTests empleados_mike.tests.TestEmailToolTests -v 2</code></li>
+<li>Resultado: 12 tests ejecutados, 12 OK</li>
+</ul></li>
+</ul>
+<h2 id="cobertura-validada-en-smoke">Cobertura validada en smoke</h2>
+<ul>
+<li>Login, sesión y protección de rutas</li>
+<li>Cambio de idioma y persistencia de cookie</li>
+<li>Registro de usuario con email</li>
+<li>Recuperación de contraseña (solicitud, confirmación y login
+posterior)</li>
+<li>Herramienta de correo de prueba (acceso staff, bloqueo no-staff,
+envío exitoso)</li>
+</ul>
+<h2 id="conclusión">Conclusión</h2>
+<ul>
+<li>La aplicación queda apta para aceptación de negocio y despliegue
+según calendario.</li>
+</ul>
+<p>Responsable técnico: ____________________<br />
+Responsable funcional: __________________<br />
+Firma/VoBo: _____________________________</p>

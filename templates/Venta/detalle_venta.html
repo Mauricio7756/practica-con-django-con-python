@@ -1,0 +1,135 @@
+{% extends 'base_venta_3d.html' %}
+{% load i18n %}
+
+{% block wrapper_class %}max-w-5xl mx-auto{% endblock %}
+{% block line_class %}no-print{% endblock %}
+
+{% block extra_styles %}
+:root {
+    --venta-line-start: #06b6d4;
+    --venta-line-mid: #a855f7;
+}
+
+@media print {
+    body {
+        background: white;
+        color: black;
+    }
+    .no-print {
+        display: none !important;
+    }
+    .rig-container {
+        background: white;
+        border: 1px solid #ccc;
+    }
+}
+{% endblock %}
+
+{% block venta_content %}
+<div class="p-8 border-b border-slate-700/50">
+    <div class="flex items-center justify-between mb-6">
+        <div>
+            <h1 class="text-4xl font-black uppercase italic tracking-tighter">
+                <span class="text-cyan-400">{% trans "Factura" %}</span>
+            </h1>
+            <p class="text-xs font-mono tracking-[0.3em] text-slate-500 mt-1 uppercase">
+                {% trans "Master Inventory - Tienda de PC" %}
+            </p>
+        </div>
+        <div class="text-right">
+            <p class="text-sm text-slate-400">{% trans "Factura No." %}</p>
+            <p class="text-3xl font-black text-cyan-400 font-mono">#{{ venta.id|stringformat:"05d" }}</p>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-2 gap-6 mt-6">
+        <div class="bg-slate-800/30 rounded-xl p-4 border border-slate-700/50">
+            <p class="text-xs text-slate-500 uppercase tracking-wider mb-2">Cliente</p>
+            <p class="text-xl font-bold text-white">{{ venta.cliente.nombre }}</p>
+            <p class="text-sm text-slate-400 mt-1 flex items-center gap-2">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                </svg>
+                {{ venta.cliente.telefono }}
+            </p>
+        </div>
+        <div class="bg-slate-800/30 rounded-xl p-4 border border-slate-700/50">
+            <p class="text-xs text-slate-500 uppercase tracking-wider mb-2">{% trans "Fecha de Emisión" %}</p>
+            <p class="text-xl font-bold text-white">{{ venta.fecha|date:"d/m/Y" }}</p>
+            <p class="text-sm text-slate-400 mt-1 font-mono">{{ venta.fecha|date:"H:i:s" }}</p>
+        </div>
+    </div>
+
+    <div class="flex gap-3 mt-6 no-print">
+        <button onclick="window.print()"
+                class="flex-1 bg-cyan-600 hover:bg-cyan-500 text-white font-bold py-3 px-6 rounded-xl flex items-center justify-center gap-2 transition-all hover:scale-105 active:scale-95 shadow-lg">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+            </svg>
+            <span>{% trans "Imprimir" %}</span>
+        </button>
+        <a href="{% url 'listar_ventas' %}"
+            class="flex-1 bg-slate-700 hover:bg-slate-600 text-white font-bold py-3 px-6 rounded-xl flex items-center justify-center gap-2 transition-all hover:scale-105 active:scale-95 shadow-lg">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+            </svg>
+            <span>{% trans "Volver a Ventas" %}</span>
+        </a>
+    </div>
+</div>
+
+<div class="p-8">
+    <h2 class="text-xl font-black text-cyan-400 uppercase tracking-wider mb-4">{% trans "Detalle de Productos" %}</h2>
+
+    <div class="overflow-x-auto">
+        <table class="w-full">
+            <thead>
+                <tr class="border-b-2 border-cyan-500/30">
+                    <th class="text-left py-3 px-4 text-xs font-black text-slate-400 uppercase tracking-widest">Producto</th>
+                    <th class="text-left py-3 px-4 text-xs font-black text-slate-400 uppercase tracking-widest">Marca</th>
+                    <th class="text-center py-3 px-4 text-xs font-black text-slate-400 uppercase tracking-widest">Cantidad</th>
+                    <th class="text-right py-3 px-4 text-xs font-black text-slate-400 uppercase tracking-widest">{% trans "Precio Unit." %}</th>
+                    <th class="text-right py-3 px-4 text-xs font-black text-slate-400 uppercase tracking-widest">Subtotal</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for detalle in detalles %}
+                <tr class="border-b border-slate-700/30 hover:bg-slate-800/20">
+                    <td class="py-4 px-4 font-semibold text-white">{{ detalle.producto.nombre }}</td>
+                    <td class="py-4 px-4 text-slate-300">{{ detalle.producto.marca }}</td>
+                    <td class="py-4 px-4 text-center">
+                        <span class="inline-block bg-cyan-600/20 text-cyan-400 px-4 py-1 rounded-lg font-bold">
+                            {{ detalle.cantidad }}
+                        </span>
+                    </td>
+                    <td class="py-4 px-4 text-right text-slate-300 font-mono">${{ detalle.producto.precio }}</td>
+                    <td class="py-4 px-4 text-right font-bold text-blue-400 font-mono text-lg">
+                        ${{ detalle.subtotal }}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <div class="mt-8 flex justify-end">
+        <div class="w-full max-w-sm">
+            <div class="bg-gradient-to-br from-cyan-600/20 to-blue-600/20 rounded-2xl p-6 border-2 border-cyan-500/30">
+                <div class="flex items-center justify-between mb-2">
+                    <p class="text-sm text-slate-400 uppercase tracking-wider">{% trans "Total a Pagar" %}</p>
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-green-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                </div>
+                <p class="text-5xl font-black text-green-400 text-right">${{ venta.total }}</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="mt-8 text-center text-xs text-slate-600 border-t border-slate-700/50 pt-6">
+        <p class="mb-1">{% trans "Gracias por su compra" %}</p>
+        <p class="font-mono">{% trans "Master Inventory - Sistema de Gestión de Tienda de PC" %}</p>
+        <p class="mt-2">{% trans "Este documento es un comprobante válido de compra" %}</p>
+    </div>
+</div>
+{% endblock %}

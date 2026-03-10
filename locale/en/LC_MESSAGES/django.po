@@ -1,0 +1,491 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-02-17 12:00+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+# Navegación y menú
+msgid "Inventario"
+msgstr "Inventory"
+
+msgid "Equipo"
+msgstr "Team"
+
+msgid "Ventas"
+msgstr "Sales"
+
+msgid "Iniciar Sesión"
+msgstr "Login"
+
+msgid "Registrarse"
+msgstr "Register"
+
+msgid "Cerrar Sesión"
+msgstr "Logout"
+
+msgid "Volver"
+msgstr "Back"
+
+# Páginas principales
+msgid "Bienvenido"
+msgstr "Welcome"
+
+msgid "Hardware"
+msgstr "Hardware"
+
+msgid "Componentes registrados"
+msgstr "Registered components"
+
+msgid "Personal activo"
+msgstr "Active staff"
+
+msgid "Agregar Stock"
+msgstr "Add Stock"
+
+msgid "Gestionar Staff"
+msgstr "Manage Staff"
+
+# Productos
+msgid "Nuevo Producto"
+msgstr "New Product"
+
+msgid "Editar Producto"
+msgstr "Edit Product"
+
+msgid "Eliminar Producto"
+msgstr "Delete Product"
+
+msgid "Nombre"
+msgstr "Name"
+
+msgid "Marca"
+msgstr "Brand"
+
+msgid "Precio"
+msgstr "Price"
+
+msgid "Stock"
+msgstr "Stock"
+
+msgid "Categoría"
+msgstr "Category"
+
+msgid "Imagen"
+msgstr "Image"
+
+# Empleados
+msgid "Nuevo Empleado"
+msgstr "New Employee"
+
+msgid "Editar Empleado"
+msgstr "Edit Employee"
+
+msgid "Eliminar Empleado"
+msgstr "Delete Employee"
+
+msgid "Puesto"
+msgstr "Position"
+
+msgid "Departamento"
+msgstr "Department"
+
+msgid "Fecha de Inicio"
+msgstr "Start Date"
+
+# Ventas
+msgid "Facturas y Transacciones"
+msgstr "Invoices and Transactions"
+
+msgid "Factura"
+msgstr "Invoice"
+
+msgid "Cliente"
+msgstr "Customer"
+
+msgid "Total"
+msgstr "Total"
+
+msgid "Fecha"
+msgstr "Date"
+
+msgid "Ver Detalles"
+msgstr "View Details"
+
+msgid "Ver Facturas"
+msgstr "View Invoices"
+
+msgid "Total de transacciones"
+msgstr "Total transactions"
+
+msgid "Control de Inventario"
+msgstr "Inventory Control"
+
+# Módulos del sistema
+msgid "Guardar"
+msgstr "Save"
+
+msgid "Cancelar"
+msgstr "Cancel"
+
+msgid "Eliminar"
+msgstr "Delete"
+
+msgid "Editar"
+msgstr "Edit"
+
+msgid "Buscar"
+msgstr "Search"
+
+msgid "Crear"
+msgstr "Create"
+
+# Mensajes
+msgid "¿Estás seguro?"
+msgstr "Are you sure?"
+
+msgid "Esta acción no se puede deshacer"
+msgstr "This action cannot be undone"
+
+msgid "Operación exitosa"
+msgstr "Successful operation"
+
+msgid "Error al procesar la solicitud"
+msgstr "Error processing request"
+
+# Formularios
+msgid "Usuario"
+msgstr "Username"
+
+msgid "Contraseña"
+msgstr "Password"
+
+msgid "Confirmar Contraseña"
+msgstr "Confirm Password"
+
+msgid "Email"
+msgstr "Email"
+
+msgid "¿Olvidaste tu contraseña?"
+msgstr "Forgot your password?"
+
+msgid "Crear Cuenta"
+msgstr "Create Account"
+
+msgid "¿Ya tienes cuenta?"
+msgstr "Already have an account?"
+
+msgid "¿Ya tienes una cuenta?"
+msgstr "Already have an account?"
+
+msgid "Recuperar"
+msgstr "Recover"
+
+msgid "Ingresa tu correo electrónico y te enviaremos instrucciones para restablecer tu contraseña."
+msgstr "Enter your email address and we will send instructions to reset your password."
+
+msgid "Correo Electrónico"
+msgstr "Email Address"
+
+msgid "tu_email@ejemplo.com"
+msgstr "your_email@example.com"
+
+msgid "Enviar Instrucciones"
+msgstr "Send Instructions"
+
+msgid "Volver al inicio de sesión"
+msgstr "Back to sign in"
+
+msgid "Nueva"
+msgstr "New"
+
+msgid "Ingresa tu nueva contraseña. Asegúrate de que sea segura y fácil de recordar."
+msgstr "Enter your new password. Make sure it is secure and easy for you to remember."
+
+msgid "Cambiar Contraseña"
+msgstr "Change Password"
+
+msgid "Correo"
+msgstr "Email"
+
+msgid "Enviado"
+msgstr "Sent"
+
+msgid "¡Listo!"
+msgstr "Done!"
+
+msgid "Inicia sesión aquí"
+msgstr "Login here"
+
+msgid "¿No tienes cuenta?"
+msgstr "Don't have an account?"
+
+msgid "Regístrate aquí"
+msgstr "Register here"
+
+# Módulos del sistema
+msgid "Access Control System"
+msgstr "Access Control System"
+
+msgid "Employee Database Module"
+msgstr "Employee Database Module"
+
+msgid "Product Catalog Module"
+msgstr "Product Catalog Module"
+
+msgid "New User Registration"
+msgstr "New User Registration"
+
+msgid "Master Inventory"
+msgstr "Master Inventory"
+
+# Herramienta de correo
+msgid "Herramienta"
+msgstr "Tool"
+
+msgid "Email"
+msgstr "Email"
+
+msgid "Herramienta Email"
+msgstr "Email Tool"
+
+msgid "Herramientas"
+msgstr "Tools"
+
+msgid "Prueba de correo SMTP"
+msgstr "SMTP email test"
+
+msgid "Enviar Prueba"
+msgstr "Send Test"
+
+msgid "Enviar correo de prueba"
+msgstr "Send test email"
+
+msgid "Correo destino"
+msgstr "Destination email"
+
+msgid "Asunto"
+msgstr "Subject"
+
+msgid "Mensaje"
+msgstr "Message"
+
+msgid "No tienes permisos para usar esta herramienta."
+msgstr "You do not have permission to use this tool."
+
+msgid "Correo de prueba enviado correctamente."
+msgstr "Test email sent successfully."
+
+msgid "Bienvenido al sistema de gestión de la Tienda de PC"
+msgstr "Welcome to the PC Store management system"
+
+msgid "Sistema de Control de Acceso"
+msgstr "Access Control System"
+
+msgid "Registro de Nuevo Usuario"
+msgstr "New User Registration"
+
+msgid "Configuración: Módulo de Nuevo Producto"
+msgstr "Setup: New Product Module"
+
+msgid "Actualización: Módulo de Productos"
+msgstr "Update: Product Module"
+
+msgid "Eliminar: Módulo de Productos"
+msgstr "Delete: Product Module"
+
+msgid "Módulo de Catálogo de Productos"
+msgstr "Product Catalog Module"
+
+msgid "Sistema de Recuperación de Contraseña"
+msgstr "Password Recovery System"
+
+msgid "Establecer Nueva Contraseña"
+msgstr "Set New Password"
+
+msgid "Correo Enviado Correctamente"
+msgstr "Email Sent Successfully"
+
+msgid "Contraseña Cambiada Correctamente"
+msgstr "Password Changed Successfully"
+
+msgid "Master Inventory - Tienda de PC"
+msgstr "Master Inventory - PC Store"
+
+msgid "Gracias por su compra"
+msgstr "Thank you for your purchase"
+
+msgid "Master Inventory - Sistema de Gestión de Tienda de PC"
+msgstr "Master Inventory - PC Store Management System"
+
+msgid "Este documento es un comprobante válido de compra"
+msgstr "This document is a valid proof of purchase"
+
+msgid "Teléfono"
+msgstr "Phone"
+
+msgid "Acción"
+msgstr "Action"
+
+msgid "Ver Detalle"
+msgstr "View Detail"
+
+msgid "Total Ventas"
+msgstr "Total Sales"
+
+msgid "Ingresos Totales"
+msgstr "Total Revenue"
+
+msgid "Promedio por Venta"
+msgstr "Average per Sale"
+
+msgid "No hay ventas registradas"
+msgstr "No sales recorded"
+
+msgid "Las ventas aparecerán aquí cuando se registren"
+msgstr "Sales will appear here when recorded"
+
+msgid "Sistema de Gestión de Ventas - Master Inventory"
+msgstr "Sales Management System - Master Inventory"
+
+msgid "Factura No."
+msgstr "Invoice No."
+
+msgid "Fecha de Emisión"
+msgstr "Issue Date"
+
+msgid "Imprimir"
+msgstr "Print"
+
+msgid "Volver a Ventas"
+msgstr "Back to Sales"
+
+msgid "Detalle de Productos"
+msgstr "Product Details"
+
+msgid "Precio Unit."
+msgstr "Unit Price"
+
+msgid "Total a Pagar"
+msgstr "Total to Pay"
+
+msgid "Registrar Producto"
+msgstr "Register Product"
+
+msgid "No hay productos registrados"
+msgstr "No products registered"
+
+msgid "Presiona \"Nuevo Producto\" para comenzar"
+msgstr "Press \"New Product\" to start"
+
+msgid "Sí, Eliminar"
+msgstr "Yes, Delete"
+
+msgid "Cuenta"
+msgstr "Account"
+
+msgid "Usuario o contraseña incorrectos. Verifica tus credenciales."
+msgstr "Incorrect username or password. Please verify your credentials."
+
+msgid "Error de autenticación"
+msgstr "Authentication error"
+
+msgid "INGRESA_TU_USUARIO..."
+msgstr "ENTER_YOUR_USERNAME..."
+
+msgid "¿No tienes una cuenta?"
+msgstr "Don't have an account?"
+
+msgid "Master Inventory | Tech Pro System"
+msgstr "Master Inventory | Tech Pro System"
+
+msgid "Crear cuenta nueva"
+msgstr "Create new account"
+
+msgid "¡Revisa tu correo electrónico!"
+msgstr "Check your email!"
+
+msgid "Te hemos enviado las instrucciones para restablecer tu contraseña."
+msgstr "We have sent you instructions to reset your password."
+
+msgid "Si no recibes el correo en unos minutos, revisa tu carpeta de spam."
+msgstr "If you do not receive the email in a few minutes, check your spam folder."
+
+msgid "Busca el correo en tu bandeja de entrada"
+msgstr "Look for the email in your inbox"
+
+msgid "Haz clic en el enlace de recuperación"
+msgstr "Click the recovery link"
+
+msgid "Ingresa tu nueva contraseña"
+msgstr "Enter your new password"
+
+msgid "Tu contraseña ha sido actualizada"
+msgstr "Your password has been updated"
+
+msgid "Ya puedes iniciar sesión con tu nueva contraseña de forma segura."
+msgstr "You can now sign in safely with your new password."
+
+msgid "Contraseña encriptada de forma segura"
+msgstr "Password securely encrypted"
+
+msgid "Acceso protegido a tu cuenta"
+msgstr "Protected access to your account"
+
+msgid "Sesión anterior cerrada automáticamente"
+msgstr "Previous session automatically closed"
+
+msgid "Iniciar Sesión Ahora"
+msgstr "Sign In Now"
+
+msgid "Configuración: Módulo de Nuevo Empleado"
+msgstr "Setup: New Employee Module"
+
+msgid "Registrar Empleado"
+msgstr "Register Employee"
+
+msgid "Crear Usuario desde aquí"
+msgstr "Create User here"
+
+msgid "Crear Usuario"
+msgstr "Create User"
+
+msgid "Crear Departamento desde aquí"
+msgstr "Create Department here"
+
+msgid "Actualización: Módulo de Empleados"
+msgstr "Update: Employee Module"
+
+msgid "Empleado"
+msgstr "Employee"
+
+msgid "Eliminar: Módulo de Empleados"
+msgstr "Delete: Employee Module"
+
+msgid "Módulo de Base de Datos de Empleados"
+msgstr "Employee Database Module"
+
+msgid "No hay empleados registrados"
+msgstr "No employees registered"
+
+msgid "Presiona \"Nuevo Empleado\" para comenzar"
+msgstr "Press \"New Employee\" to start"
+
+msgid "Configuración: Módulo de Nuevo Departamento"
+msgstr "Setup: New Department Module"
+
+msgid "Finalizar Ensamble"
+msgstr "Finish Setup"

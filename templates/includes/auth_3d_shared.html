@@ -1,0 +1,251 @@
+<style>
+    :root {
+        --tilt-x: 0deg;
+        --tilt-y: 0deg;
+        --auth-bg-a: rgba(37, 99, 235, 0.25);
+        --auth-bg-b: rgba(6, 182, 212, 0.18);
+        --auth-orb-a: rgba(37, 99, 235, 0.5);
+        --auth-orb-b: rgba(6, 182, 212, 0.45);
+        --auth-border-rgb: 56, 189, 248;
+        --auth-glow-rgb: 56, 189, 248;
+        --auth-line-start: #38bdf8;
+        --auth-line-mid: #a855f7;
+    }
+
+    body {
+        background:
+            radial-gradient(circle at 15% 10%, var(--auth-bg-a), transparent 35%),
+            radial-gradient(circle at 85% 85%, var(--auth-bg-b), transparent 40%),
+            radial-gradient(circle at center, var(--ui-bg-center) 0%, var(--ui-bg-edge) 100%);
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        isolation: isolate;
+        color: var(--ui-text-main);
+        overflow: hidden;
+        perspective: 1400px;
+    }
+
+    [data-theme="light"] body {
+        --auth-bg-a: rgba(14, 165, 233, 0.22);
+        --auth-bg-b: rgba(139, 92, 246, 0.16);
+        --auth-orb-a: rgba(14, 165, 233, 0.35);
+        --auth-orb-b: rgba(139, 92, 246, 0.3);
+        --auth-border-rgb: 14, 165, 233;
+        --auth-glow-rgb: 14, 165, 233;
+    }
+
+    .bg-grid {
+        position: fixed;
+        inset: -20%;
+        background-image:
+            linear-gradient(to right, rgba(56, 189, 248, 0.08) 1px, transparent 1px),
+            linear-gradient(to bottom, rgba(56, 189, 248, 0.08) 1px, transparent 1px);
+        background-size: 48px 48px;
+        transform: rotateX(72deg) translateY(8%);
+        transform-origin: center;
+        mask-image: radial-gradient(circle at center, rgba(0, 0, 0, 0.9), transparent 72%);
+        pointer-events: none;
+        z-index: 0;
+        opacity: 0.35;
+        animation: gridDrift 10s linear infinite;
+    }
+
+    .orb {
+        position: fixed;
+        border-radius: 9999px;
+        filter: blur(36px);
+        pointer-events: none;
+        z-index: 0;
+        opacity: 0.55;
+    }
+
+    .orb-a {
+        width: 260px;
+        height: 260px;
+        background: var(--auth-orb-a);
+        top: 12%;
+        left: 16%;
+        animation: floatOrbA 8s ease-in-out infinite;
+    }
+
+    .orb-b {
+        width: 320px;
+        height: 320px;
+        background: var(--auth-orb-b);
+        bottom: 10%;
+        right: 12%;
+        animation: floatOrbB 9s ease-in-out infinite;
+    }
+
+    .scene {
+        position: relative;
+        width: 100%;
+        z-index: 10;
+        pointer-events: auto;
+        transform-style: preserve-3d;
+    }
+
+    .rig-container {
+        background: var(--ui-panel-bg);
+        backdrop-filter: blur(25px);
+        border: 1px solid rgba(var(--auth-border-rgb), var(--ui-border-alpha-soft));
+        box-shadow: var(--ui-shadow-xl);
+        position: relative;
+        z-index: 11;
+        pointer-events: auto;
+        isolation: isolate;
+        transform-style: preserve-3d;
+        transform: rotateX(var(--tilt-x)) rotateY(var(--tilt-y)) translateZ(0);
+        transition: transform 90ms linear;
+        animation: slideUp 0.6s ease-out;
+    }
+
+    .rig-container.is-typing {
+        transform: none !important;
+        transition: none !important;
+    }
+
+    .rig-container input,
+    .rig-container textarea,
+    .rig-container select,
+    .rig-container button,
+    .rig-container a,
+    .rig-container label,
+    .rig-container form {
+        position: relative;
+        z-index: 20;
+        pointer-events: auto;
+    }
+
+    .rig-container::before,
+    .rig-container::after {
+        content: "";
+        position: absolute;
+        inset: 10px;
+        border-radius: 2rem;
+        pointer-events: none;
+    }
+
+    .rig-container::before {
+        border: 1px solid rgba(var(--auth-border-rgb), 0.28);
+        transform: translateZ(-20px);
+        opacity: 0.45;
+    }
+
+    .rig-container::after {
+        inset: -16px;
+        z-index: -1;
+        background: radial-gradient(circle at center, rgba(var(--auth-glow-rgb), 0.18), rgba(2, 6, 23, 0));
+        filter: blur(18px);
+        transform: translateZ(-45px);
+    }
+
+    .rgb-line {
+        height: 2px;
+        background: linear-gradient(90deg, transparent, var(--auth-line-start), var(--auth-line-mid), transparent);
+        background-size: 200% 100%;
+        animation: flow 4s linear infinite;
+    }
+
+    @keyframes flow {
+        0% { background-position: 200% 0; }
+        100% { background-position: -200% 0; }
+    }
+
+    @keyframes gridDrift {
+        from { transform: rotateX(72deg) translateY(8%) translateX(0); }
+        to { transform: rotateX(72deg) translateY(8%) translateX(-48px); }
+    }
+
+    @keyframes floatOrbA {
+        0%, 100% { transform: translate3d(0, 0, 0); }
+        50% { transform: translate3d(16px, -22px, 0); }
+    }
+
+    @keyframes floatOrbB {
+        0%, 100% { transform: translate3d(0, 0, 0); }
+        50% { transform: translate3d(-18px, 20px, 0); }
+    }
+
+    @keyframes slideUp {
+        from { opacity: 0; transform: translate3d(0, 40px, -60px); }
+        to { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+
+    @media (max-width: 768px) {
+        .bg-grid,
+        .orb {
+            display: none;
+        }
+
+        .rig-container {
+            transform: none !important;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .bg-grid,
+        .orb,
+        .rig-container,
+        .rgb-line {
+            animation: none !important;
+            transition: none !important;
+        }
+
+        .rig-container {
+            transform: none !important;
+        }
+    }
+
+    [data-theme="light"] .bg-grid {
+        background-image:
+            linear-gradient(to right, rgba(14, 165, 233, 0.12) 1px, transparent 1px),
+            linear-gradient(to bottom, rgba(14, 165, 233, 0.12) 1px, transparent 1px);
+        opacity: 0.52;
+    }
+
+    [data-theme="light"] .orb {
+        opacity: 0.42;
+    }
+
+    [data-theme="light"] .rig-container input,
+    [data-theme="light"] .rig-container textarea,
+    [data-theme="light"] .rig-container select {
+        background-color: rgba(241, 245, 249, 0.92) !important;
+        border-color: rgba(148, 163, 184, 0.55) !important;
+        color: #0f172a !important;
+    }
+
+    [data-theme="light"] .rig-container input::placeholder,
+    [data-theme="light"] .rig-container textarea::placeholder {
+        color: #64748b !important;
+    }
+
+    [data-theme="light"] .rig-container .text-slate-400 {
+        color: #334155 !important;
+    }
+
+    [data-theme="light"] .rig-container .text-slate-500,
+    [data-theme="light"] .rig-container .text-slate-600 {
+        color: #64748b !important;
+    }
+
+    [data-theme="light"] .rig-container .border-slate-700,
+    [data-theme="light"] .rig-container .border-slate-700\/50,
+    [data-theme="light"] .rig-container .border-slate-800 {
+        border-color: rgba(148, 163, 184, 0.5) !important;
+    }
+
+    [data-theme="light"] .rig-container .bg-slate-900,
+    [data-theme="light"] .rig-container .bg-slate-900\/50,
+    [data-theme="light"] .rig-container .hover\:bg-slate-800\/50:hover {
+        background-color: rgba(241, 245, 249, 0.92) !important;
+    }
+</style>
+
+<div class="bg-grid"></div>
+<div class="orb orb-a"></div>
+<div class="orb orb-b"></div>

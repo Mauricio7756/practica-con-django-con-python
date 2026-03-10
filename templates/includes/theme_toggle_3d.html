@@ -1,0 +1,66 @@
+<style>
+    .theme-toggle-fab {
+        position: absolute;
+        right: 1rem;
+        top: 0.75rem;
+        z-index: 40;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 2.75rem;
+        height: 2.75rem;
+        border-radius: 9999px;
+        border: 1px solid rgba(56, 189, 248, 0.35);
+        background: rgba(15, 23, 42, 0.72);
+        color: #e2e8f0;
+        backdrop-filter: blur(10px);
+        box-shadow: 0 8px 24px rgba(2, 6, 23, 0.4);
+        transition: transform 0.18s ease, background 0.18s ease;
+        pointer-events: auto;
+    }
+
+    .theme-toggle-fab:hover {
+        transform: translateY(-1px);
+        background: rgba(30, 41, 59, 0.85);
+    }
+
+    [data-theme="light"] .theme-toggle-fab {
+        background: rgba(248, 250, 252, 0.88);
+        color: #0f172a;
+        border-color: rgba(14, 165, 233, 0.4);
+    }
+
+    @media print {
+        .theme-toggle-fab {
+            display: none !important;
+        }
+    }
+</style>
+
+<button id="theme-toggle" class="theme-toggle-fab" type="button" aria-label="Cambiar tema" title="Cambiar tema">
+    <span id="theme-toggle-icon" aria-hidden="true">🌙</span>
+</button>
+
+<script>
+    (function () {
+        const root = document.documentElement;
+        const button = document.getElementById('theme-toggle');
+        const icon = document.getElementById('theme-toggle-icon');
+        if (!button || !icon) return;
+
+        const syncIcon = () => {
+            const currentTheme = root.getAttribute('data-theme') || 'dark';
+            icon.textContent = currentTheme === 'light' ? '☀️' : '🌙';
+        };
+
+        button.addEventListener('click', () => {
+            const currentTheme = root.getAttribute('data-theme') || 'dark';
+            const nextTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            root.setAttribute('data-theme', nextTheme);
+            localStorage.setItem('mi_theme', nextTheme);
+            syncIcon();
+        });
+
+        syncIcon();
+    })();
+</script>

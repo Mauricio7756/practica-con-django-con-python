@@ -1,0 +1,64 @@
+<script src="https://cdn.tailwindcss.com"></script>
+{% include 'includes/theme_init_3d.html' %}
+{% include 'includes/theme_tokens_3d.html' %}
+
+<style>
+    :root {
+        color-scheme: var(--ui-color-scheme, dark);
+        {% block root_vars %}
+        --auth-bg-a: rgba(37, 99, 235, 0.25);
+        --auth-bg-b: rgba(6, 182, 212, 0.18);
+        --auth-orb-a: rgba(37, 99, 235, 0.5);
+        --auth-orb-b: rgba(6, 182, 212, 0.45);
+        --auth-border-rgb: 56, 189, 248;
+        --auth-glow-rgb: 56, 189, 248;
+        --auth-line-start: #38bdf8;
+        --auth-line-mid: #a855f7;
+        {% endblock %}
+    }
+
+    body {
+        padding: 1.5rem 0;
+        font-family: var(--ui-font-sans);
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+        {% block body_style %}{% endblock %}
+    }
+
+    .rig-container {
+        border-radius: var(--ui-panel-radius);
+        box-shadow: var(--ui-shadow-xl);
+    }
+
+    @media (min-width: 1024px) {
+        body {
+            padding: 2.25rem 0;
+        }
+    }
+
+    {% block extra_styles %}{% endblock %}
+</style>
+
+{% include 'includes/auth_3d_shared.html' %}
+
+<div class="scene {% block scene_class %}w-full max-w-sm p-3{% endblock %}">
+    <div id="{% block card_id %}auth-card{% endblock %}" class="rig-container rounded-[2.5rem] overflow-hidden border-b-4 {% block card_border %}border-b-blue-600/20{% endblock %}">
+        <div class="rgb-line"></div>
+        {% include 'includes/theme_toggle_3d.html' %}
+        <div class="absolute top-4 left-4 z-20">
+            {% include 'includes/language_selector.html' %}
+        </div>
+
+        <div class="{% block auth_body_padding %}p-8{% endblock %}">
+            {% block auth_content %}{% endblock %}
+        </div>
+
+        <div class="border-t border-slate-700/50 px-8 py-4 text-center">
+            <p class="text-xs font-mono text-slate-600">
+                {% block auth_footer %}© 2026 Master Inventory | Secure System{% endblock %}
+            </p>
+        </div>
+    </div>
+</div>
+
+{% block auth_scripts %}{% endblock %}

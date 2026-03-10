@@ -1,0 +1,109 @@
+<script src="https://cdn.tailwindcss.com"></script>
+{% load i18n %}
+{% include 'includes/theme_init_3d.html' %}
+{% include 'includes/theme_tokens_3d.html' %}
+
+<style>
+    body {
+        color-scheme: var(--ui-color-scheme, dark);
+        background: radial-gradient(circle at center, var(--ui-bg-center) 0%, var(--ui-bg-edge) 100%);
+        min-height: 100vh;
+        padding: 1.25rem;
+        color: var(--ui-text-main);
+        font-family: var(--ui-font-sans);
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+        {% block body_style %}{% endblock %}
+    }
+
+    .rig-container {
+        background: var(--ui-panel-bg);
+        backdrop-filter: blur(var(--ui-panel-blur));
+        border: 1px solid rgba(var(--gestion-border-rgb, 56, 189, 248), 0.2);
+        box-shadow: var(--ui-shadow-xl);
+        position: relative;
+        isolation: isolate;
+        z-index: 1;
+    }
+
+    .rig-container input,
+    .rig-container textarea,
+    .rig-container select,
+    .rig-container button,
+    .rig-container a,
+    .rig-container label,
+    .rig-container form {
+        position: relative;
+        z-index: 2;
+        pointer-events: auto;
+    }
+
+    .rgb-line {
+        height: 2px;
+        background: linear-gradient(90deg, transparent, var(--gestion-line-start, var(--ui-line-start)), var(--gestion-line-mid, var(--ui-line-mid)), transparent);
+        background-size: 200% 100%;
+        animation: flow 4s linear infinite;
+    }
+
+    @keyframes flow {
+        0% { background-position: 200% 0; }
+        100% { background-position: -200% 0; }
+    }
+
+    @media (min-width: 1024px) {
+        body {
+            padding: 2rem;
+        }
+    }
+
+    .staff-tool-btn {
+        opacity: 0;
+        transform: translateY(-6px);
+        animation: staffToolIn 220ms ease-out forwards;
+    }
+
+    @keyframes staffToolIn {
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @media (min-width: 640px) {
+        .staff-tool-btn {
+            animation: none;
+            opacity: 1;
+            transform: none;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .staff-tool-btn {
+            animation: none !important;
+            opacity: 1;
+            transform: none;
+        }
+    }
+
+    {% block extra_styles %}{% endblock %}
+</style>
+
+<div class="{% block wrapper_class %}max-w-7xl mx-auto{% endblock %}">
+    <div class="rig-container rounded-3xl overflow-hidden {% block container_class %}{% endblock %}">
+        <div class="rgb-line {% block line_class %}{% endblock %}"></div>
+        {% include 'includes/theme_toggle_3d.html' %}
+        {% if request.user.is_authenticated and request.user.is_staff %}
+        <a href="{% url 'test_email' %}"
+              class="staff-tool-btn absolute left-4 top-16 sm:top-3 z-40 inline-flex items-center gap-2 rounded-full border border-cyan-500/40 bg-slate-900/80 px-3 py-1.5 text-xs font-bold uppercase tracking-wider text-cyan-300 hover:bg-slate-800 transition-colors">
+            <span>📧</span>
+                        <span class="hidden sm:inline">{% trans "Herramienta Email" %}</span>
+        </a>
+        {% endif %}
+
+        {% block gestion_content %}{% endblock %}
+
+        {% block gestion_footer %}{% endblock %}
+    </div>
+</div>
+
+{% block gestion_scripts %}{% endblock %}

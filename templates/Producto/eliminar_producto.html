@@ -1,0 +1,73 @@
+{% extends 'base_gestion_3d.html' %}
+{% load i18n %}
+
+{% block body_style %}
+display: flex;
+align-items: center;
+justify-content: center;
+padding: 0;
+{% endblock %}
+
+{% block wrapper_class %}w-full max-w-lg p-4{% endblock %}
+{% block container_class %}border-b-4 border-b-red-600/20 rounded-[2.5rem]{% endblock %}
+
+{% block extra_styles %}
+:root {
+    --gestion-border-rgb: 239, 68, 68;
+    --gestion-line-start: #ef4444;
+    --gestion-line-mid: #dc2626;
+}
+{% endblock %}
+
+{% block gestion_content %}
+<div class="p-10">
+    <div class="mb-10 text-center">
+        <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-red-600/20 mb-4">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-red-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+            </svg>
+        </div>
+        <h1 class="text-3xl font-black uppercase italic tracking-tighter">
+            <span class="text-red-500">{% trans "Eliminar" %}</span> {% trans "Producto" %}
+        </h1>
+        <p class="text-[10px] font-mono tracking-[0.4em] text-slate-500 mt-1 uppercase">
+            {% trans "Eliminar: Módulo de Productos" %}
+        </p>
+    </div>
+
+    <div class="bg-red-950/30 border border-red-900/50 rounded-2xl p-6 mb-6">
+        <p class="text-slate-300 text-center mb-2">
+            ¿Estás seguro de eliminar el producto?
+        </p>
+        <p class="text-xl font-bold text-center text-white mb-1">
+            {{ object.nombre }}
+        </p>
+        <p class="text-sm text-slate-400 text-center">
+            {{ object.marca }} - {{ object.get_categoria_display }}
+        </p>
+        <div class="flex justify-center gap-4 mt-3">
+            <span class="text-blue-400 font-mono text-sm">{% trans "Precio" %}: ${{ object.precio }}</span>
+            <span class="text-slate-500">•</span>
+            <span class="text-slate-400 font-mono text-sm">{% trans "Stock" %}: {{ object.stock }}</span>
+        </div>
+    </div>
+
+    <form method="post" class="space-y-4">
+        {% csrf_token %}
+
+        <div class="flex gap-3">
+            <button type="submit" 
+                class="flex-1 group relative bg-red-600 text-white font-black py-4 rounded-2xl flex items-center justify-center gap-3 transition-all hover:bg-red-500 hover:scale-[1.02] active:scale-95 uppercase tracking-tighter shadow-xl">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                </svg>
+                <span>{% trans "Sí, Eliminar" %}</span>
+            </button>
+            <a href="{% url 'listar_productos' %}"
+                class="flex-1 group relative bg-slate-700 text-slate-300 font-black py-4 rounded-2xl flex items-center justify-center gap-3 transition-all hover:bg-slate-600 hover:scale-[1.02] active:scale-95 uppercase tracking-tighter shadow-xl">
+                <span>{% trans "Cancelar" %}</span>
+            </a>
+        </div>
+    </form>
+</div>
+{% endblock %}

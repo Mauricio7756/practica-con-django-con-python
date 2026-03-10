@@ -1,0 +1,87 @@
+{% extends 'base_gestion_3d.html' %}
+{% load i18n %}
+
+{% block body_style %}
+display: flex;
+align-items: center;
+justify-content: center;
+padding: 0;
+{% endblock %}
+
+{% block wrapper_class %}w-full max-w-lg p-4{% endblock %}
+{% block container_class %}border-b-4 border-b-blue-600/20 rounded-[2.5rem]{% endblock %}
+
+{% block extra_styles %}
+:root {
+    --gestion-border-rgb: 56, 189, 248;
+    --gestion-line-start: #38bdf8;
+    --gestion-line-mid: #a855f7;
+}
+{% endblock %}
+
+{% block gestion_content %}
+<div class="p-10">
+    <div class="mb-10 text-center">
+        <h1 class="text-3xl font-black uppercase italic tracking-tighter">
+            <span class="text-blue-500">Master</span> Inventory
+        </h1>
+        <p class="text-[10px] font-mono tracking-[0.4em] text-slate-500 mt-1 uppercase">
+            {% trans "Configuración: Módulo de Nuevo Producto" %}
+        </p>
+    </div>
+
+    <form method="post" enctype="multipart/form-data" id="rig-form" class="space-y-6">
+        {% csrf_token %}
+
+        <div id="django-as-p-wrapper">
+            {{ form.as_p }}
+        </div>
+
+        <button type="submit" 
+            class="w-full group relative bg-white text-slate-950 font-black py-4 rounded-2xl flex items-center justify-center gap-3 transition-all hover:bg-blue-400 hover:scale-[1.02] active:scale-95 uppercase tracking-tighter shadow-xl">
+            <span>{% trans "Registrar Producto" %}</span>
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 transition-transform group-hover:rotate-12" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 10V3L4 14h7v7l9-11h-7z" />
+            </svg>
+        </button>
+    </form>
+</div>
+{% endblock %}
+
+{% block gestion_scripts %}
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const wrapper = document.getElementById('django-as-p-wrapper');
+        if (!wrapper) return;
+
+        wrapper.querySelectorAll('p').forEach(p => {
+            p.className = "flex flex-col gap-2 mb-6 group";
+        });
+
+        wrapper.querySelectorAll('label').forEach(label => {
+            label.className = "text-[11px] font-black text-slate-400 uppercase tracking-widest flex items-center gap-2 group-focus-within:text-blue-400 transition-colors";
+            label.innerHTML = `<span class="h-1.5 w-1.5 bg-blue-500 rounded-full shadow-[0_0_8px_#3b82f6]"></span>` + label.innerText;
+        });
+
+        const inputs = wrapper.querySelectorAll('.form-control, input[type="text"], input[type="number"], select, textarea');
+        const techClasses = "w-full bg-slate-900/50 border border-slate-800 rounded-xl px-4 py-4 text-slate-100 font-mono text-sm placeholder-slate-700 transition-all focus:outline-none focus:border-blue-500/50 focus:ring-4 focus:ring-blue-500/5 hover:bg-slate-800/50";
+
+        inputs.forEach(field => {
+            field.className = techClasses;
+
+            if(field.name === 'nombre') field.placeholder = "NOMBRE_PRODUCTO...";
+            if(field.name === 'marca') field.placeholder = "FABRICANTE...";
+            if(field.name === 'precio') field.placeholder = "00.00";
+            if(field.name === 'stock') field.placeholder = "UNIDADES...";
+        });
+
+        wrapper.querySelectorAll('select').forEach(select => {
+            select.className = techClasses + " cursor-pointer";
+        });
+
+        wrapper.querySelectorAll('input[type="file"]').forEach(fileInput => {
+            fileInput.className = "w-full text-slate-400 text-sm file:mr-4 file:py-3 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-bold file:bg-blue-600 file:text-white hover:file:bg-blue-500 file:cursor-pointer cursor-pointer";
+        });
+    });
+</script>
+{% endblock %}
