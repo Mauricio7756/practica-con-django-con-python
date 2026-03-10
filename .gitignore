@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 __pycache__/
 *.py[cod]
 *$py.class
@@ -16,3 +17,6 @@ __pycache__/
 !.env.example
 !.env.dev.example
 !.env.prod.example
+=======
+*.png
+>>>>>>> b586ef8be7126cc12d36e7b6ec45829969f11e55
