@@ -1,9 +1,5 @@
-
-
 import os
 from pathlib import Path
-
-
 
 
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -25,7 +21,6 @@ def _load_env_file(file_path):
 _load_env_file(BASE_DIR / '.env')
 
 
-
 SECRET_KEY = 'django-insecure-117yj#49w4gw=6*nr@)u82lbkjgm+9_$j*nrzo#$iy^13*)-ll'
 
 
@@ -33,8 +28,6 @@ DEBUG = True
 
 
 ALLOWED_HOSTS = ["*"]
-
-
 
 
 INSTALLED_APPS = [
@@ -79,19 +72,32 @@ TEMPLATES = [
 WSGI_APPLICATION = 'core_main_inventario.wsgi.application'
 
 
+# ========== DATABASE CONFIGURATION ==========
+# Lee de variables de entorno: DB_ENGINE, DB_NAME, DB_USER, DB_PASSWORD, DB_HOST, DB_PORT
+# Por defecto usa SQLite para desarrollo local. Para PostgreSQL, establece DB_ENGINE=postgresql
+DB_ENGINE = os.getenv('DB_ENGINE', 'sqlite3')
 
-
-
-
-DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
+if DB_ENGINE == 'postgresql':
+    DATABASES = {
+        'default': {
+            'ENGINE': 'django.db.backends.postgresql',
+            'NAME': os.getenv('DB_NAME', 'infoga_db'),
+            'USER': os.getenv('DB_USER', 'mike'),
+            'PASSWORD': os.getenv('DB_PASSWORD', 'secret'),
+            'HOST': os.getenv('DB_HOST', 'localhost'),
+            'PORT': os.getenv('DB_PORT', '5432'),
+            'ATOMIC_REQUESTS': True,  # Transacciones ACID
+            'CONN_MAX_AGE': 600,  # Pool de conexiones
+        }
     }
-}
-
-
-
+else:
+    # SQLite para desarrollo
+    DATABASES = {
+        'default': {
+            'ENGINE': 'django.db.backends.sqlite3',
+            'NAME': BASE_DIR / 'db.sqlite3',
+        }
+    }
 
 
 AUTH_PASSWORD_VALIDATORS = [
@@ -100,6 +106,9 @@ AUTH_PASSWORD_VALIDATORS = [
     },
     {
         'NAME': 'django.contrib.auth.password_validation.MinimumLengthValidator',
+        'OPTIONS': {
+            'min_length': 8,
+        }
     },
     {
         'NAME': 'django.contrib.auth.password_validation.CommonPasswordValidator',
@@ -108,6 +117,7 @@ AUTH_PASSWORD_VALIDATORS = [
         'NAME': 'django.contrib.auth.password_validation.NumericPasswordValidator',
     },
 ]
+# Todos los password validators activos para producción.
 
 
 LANGUAGE_CODE = 'es'

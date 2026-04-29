@@ -1,0 +1,46 @@
+{% extends "base_gestion_3d.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Eliminar Cliente" %}{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row mb-4">
+        <div class="col-md-6 offset-md-3">
+            <div class="card border-danger shadow">
+                <div class="card-header bg-danger text-white">
+                    <h5 class="mb-0">
+                        <i class="bi bi-exclamation-triangle"></i> {% trans "Confirmar Eliminación" %}
+                    </h5>
+                </div>
+                <div class="card-body p-4">
+                    <p class="lead mb-4">
+                        {% trans "¿Estás seguro de que deseas eliminar al cliente:" %}
+                    </p>
+                    <div class="alert alert-warning" role="alert">
+                        <strong>{{ object.nombre }}</strong><br>
+                        {% if object.email %}<small>{{ object.email }}</small>{% endif %}
+                    </div>
+
+                    <div class="alert alert-info" role="alert">
+                        <i class="bi bi-info-circle"></i>
+                        {% trans "Esta acción no se puede deshacer." %}
+                    </div>
+
+                    <form method="post">
+                        {% csrf_token %}
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-between mt-4">
+                            <a href="{% url 'listar_clientes' %}" class="btn btn-secondary btn-lg">
+                                {% trans "Cancelar" %}
+                            </a>
+                            <button type="submit" class="btn btn-danger btn-lg">
+                                <i class="bi bi-trash"></i> {% trans "Eliminar Cliente" %}
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

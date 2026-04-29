@@ -1,6 +1,23 @@
 from django.db import models
 from django.contrib.auth.models import User
 
+class Perfil(models.Model):
+    """Perfil extendido del usuario con información adicional"""
+    user = models.OneToOneField(User, on_delete=models.CASCADE, related_name='perfil')
+    foto_perfil = models.ImageField(upload_to='perfiles/', null=True, blank=True)
+    telefono = models.CharField(max_length=20, blank=True)
+    empresa = models.CharField(max_length=200, blank=True)
+    bio = models.TextField(max_length=500, blank=True)
+    ubicacion = models.CharField(max_length=200, blank=True)
+    sitio_web = models.URLField(blank=True)
+    fecha_actualizado = models.DateTimeField(auto_now=True)
+    
+    class Meta:
+        verbose_name_plural = "Perfiles"
+    
+    def __str__(self):
+        return f"Perfil de {self.user.username}"
+
 class Departamento(models.Model):
     nombre = models.CharField(max_length=100, db_index=True)
     descripcion = models.TextField()
@@ -81,3 +98,14 @@ class DetalleVenta(models.Model):
     
     def __str__(self):
         return f"{self.producto.nombre} x{self.cantidad}"
+
+
+# Signals para crear perfil automáticamente
+from django.db.models.signals import post_save
+from django.dispatch import receiver
+
+@receiver(post_save, sender=User)
+def crear_perfil_usuario(sender, instance, created, **kwargs):
+    """Crea un perfil automáticamente cuando se crea un usuario"""
+    if created:
+        Perfil.objects.get_or_create(user=instance)

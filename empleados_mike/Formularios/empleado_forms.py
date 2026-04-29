@@ -10,36 +10,35 @@ class EmpleadoForm(forms.ModelForm):
     class Meta:
         model = Empleado
         fields = ['user', 'puesto', 'departamento']
+        widgets = {
+            'user': forms.Select(attrs={'class': 'form-control'}),
+        }
+
+    user = forms.ModelChoiceField(queryset=User.objects.none(), required=False, empty_label="--- Selecciona o crea un usuario ---")
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
 
+        # Prioridad 1: Si instance existe, mantener su user
+        if self.instance.pk:
+            self.fields['user'].queryset = User.objects.filter(id=self.instance.user_id)
+            return
+
+        # Prioridad 2: Users con compras (recomendados)
         clientes_con_compra = Venta.objects.values_list('cliente__nombre', flat=True).distinct()
         usuarios_compradores = User.objects.filter(username__in=clientes_con_compra)
+        
+        if usuarios_compradores.exists():
+            self.fields['user'].queryset = usuarios_compradores.order_by('username')
+        else:
+            """Prioridad 3: TODOS los users si no hay compradores"""
+            self.fields['user'].queryset = User.objects.all().order_by('username')
 
-        user_ids = usuarios_compradores.values_list('id', flat=True)
-        selected_user_id = self.initial.get('user') or (self.instance.user_id if self.instance.pk else None)
+        self.fields['user'].label = 'Usuario'
+        self.fields['user'].help_text = 'Crea un usuario arriba si no ves el deseado. Users con compras recomendados.'
 
-        queryset = User.objects.filter(id__in=user_ids).order_by('username')
-        if selected_user_id:
-            queryset = User.objects.filter(Q(id__in=user_ids) | Q(id=selected_user_id)).order_by('username').distinct()
-        if not queryset.exists():
-            queryset = User.objects.order_by('username')
-
-        compras_por_usuario = {
-            item['cliente__nombre']: item['total']
-            for item in Venta.objects.values('cliente__nombre').annotate(total=Count('id'))
-        }
-
-        self.fields['user'].queryset = queryset
-        self.fields['user'].empty_label = '---------'
-        self.fields['user'].label = 'User'
-        self.fields['user'].label_from_instance = lambda obj: (
-            f"{obj.username} ({compras_por_usuario.get(obj.username, 0)} compra(s))"
-        )
-        self.fields['user'].help_text = 'Se muestran usuarios que han comprado; también puedes crear uno abajo.'
-
-        self.fields['puesto'].widget.attrs.update({'placeholder': 'CARGO_EMPLEADO...'})
+        self.fields['puesto'].widget.attrs.update({'placeholder': 'Ej: Desarrollador, Gerente...'})
+        self.fields['departamento'].empty_label = "--- Selecciona o crea departamento ---"
 
 class DepartamentoForm(forms.ModelForm):
     class Meta:

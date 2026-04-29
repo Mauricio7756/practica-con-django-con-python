@@ -22,6 +22,9 @@ urlpatterns = [
      path('venta/listar/', ListViewVenta.as_view(), name='listar_ventas'),
      path('venta/detalle/<int:pk>/', DetailViewVenta.as_view(), name='detalle_venta'),
 
+     path('perfil/', perfil_usuario, name='perfil'),
+     path('perfil/editar/', editar_perfil, name='editar_perfil'),
+
      path('login/', auth_views.LoginView.as_view(template_name='login.html'), name='login'),
      path('logout/', logout_view, name='logout'),
      path('registro/', registro_usuario, name='registro'),

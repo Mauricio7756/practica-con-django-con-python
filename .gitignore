@@ -1,22 +1,79 @@
-<<<<<<< HEAD
+# ========== Python ==========
 __pycache__/
 *.py[cod]
 *$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+.venv/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
 
-# Django local files
-*.sqlite3
-/media/
+# ========== Django ==========
+*.log
+db.sqlite3
+db.sqlite3-journal
+/media/*
+!/media/.gitkeep
+/static/
 /staticfiles/
-
-# VS Code
-.vscode/
-
-# Environment files
 .env
-.env.*
+.env.local
+.env.*.local
 !.env.example
-!.env.dev.example
-!.env.prod.example
-=======
-*.png
->>>>>>> b586ef8be7126cc12d36e7b6ec45829969f11e55
+
+# ========== IDE ==========
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+*.sublime-project
+*.sublime-workspace
+
+# ========== Testing ==========
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.hypothesis/
+
+# ========== Docker ==========
+postgres_data/
+.docker/
+
+# ========== OS ==========
+Thumbs.db
+Desktop.ini
+
+# ========== Logs ==========
+logs/*
+!/logs/.gitkeep
+
+# ========== Archivos temporales ==========
+*.bak
+*.tmp
+*.orig
+
+# ========== Proyecto específico ==========
+.cache/
+node_modules/
+moster png
+

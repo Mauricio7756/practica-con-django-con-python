@@ -1,0 +1,85 @@
+version: '3.9'
+
+services:
+  # PostgreSQL Database
+  db:
+    image: postgres:15
+    container_name: infoga_db_postgres
+    environment:
+      POSTGRES_DB: ${DB_NAME:-infoga_db}
+      POSTGRES_USER: ${DB_USER:-mike}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-secret}
+      POSTGRES_INITDB_ARGS: "--encoding=UTF8 --locale=C.UTF-8"
+    ports:
+      - "5432:5432"
+    volumes:
+      # Persistencia de datos
+      - postgres_data:/var/lib/postgresql/data
+      # Scripts de inicialización (opcional)
+      - ./scripts/init_db.sql:/docker-entrypoint-initdb.d/init.sql
+    networks:
+      - infoga_network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-mike} -d ${DB_NAME:-infoga_db}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Django Application (para desarrollo local)
+  web:
+    build: .
+    container_name: infoga_web_django
+    command: sh -c "python manage.py migrate && python manage.py runserver 0.0.0.0:8000"
+    ports:
+      - "8000:8000"
+    environment:
+      # Configuración Django
+      DEBUG: "True"
+      SECRET_KEY: "django-insecure-117yj#49w4gw=6*nr@)u82lbkjgm+9_$j*nrzo#$iy^13*)-ll"
+      ALLOWED_HOSTS: "localhost,127.0.0.1"
+      
+      # Configuración de Base de Datos
+      DB_ENGINE: "postgresql"
+      DB_NAME: ${DB_NAME:-infoga_db}
+      DB_USER: ${DB_USER:-mike}
+      DB_PASSWORD: ${DB_PASSWORD:-secret}
+      DB_HOST: "db"
+      DB_PORT: "5432"
+      
+      # Email (Console Backend para desarrollo)
+      EMAIL_BACKEND: "django.core.mail.backends.console.EmailBackend"
+      
+      # i18n
+      LANGUAGE_CODE: "es"
+      TIME_ZONE: "America/Mexico_City"
+    
+    volumes:
+      # Hot reload del código
+      - .:/app
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - infoga_network
+
+  # PgAdmin para gestión visual de BD (opcional pero recomendado)
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: infoga_pgadmin
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@example.com
+      PGADMIN_DEFAULT_PASSWORD: admin
+    ports:
+      - "5050:80"
+    depends_on:
+      - db
+    networks:
+      - infoga_network
+
+volumes:
+  postgres_data:
+    driver: local
+
+networks:
+  infoga_network:
+    driver: bridge

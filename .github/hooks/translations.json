@@ -1,0 +1,13 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "type": "command",
+        "command": "python .github/hooks/auto-compile-translations.py",
+        "cwd": ".",
+        "timeout": 45,
+        "description": "Auto-compila traducciones después de editar archivos .po en locale/**"
+      }
+    ]
+  }
+}

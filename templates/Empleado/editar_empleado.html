@@ -59,7 +59,9 @@ padding: 0;
             <h3 class="text-[11px] font-black text-slate-400 uppercase tracking-widest">{% trans "Crear Usuario desde aquí" %}</h3>
 
             {% if user_form.non_field_errors %}
-                <div class="text-xs text-red-300">{{ user_form.non_field_errors }}</div>
+                <div class="text-xs text-red-400 p-2 bg-red-500/10 border border-red-500/30 rounded-lg mb-2">
+                    <strong>⚠️ Errores:</strong> {{ user_form.non_field_errors }}
+                </div>
             {% endif %}
 
             <div class="space-y-2">

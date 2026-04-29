@@ -3,48 +3,90 @@
 
 {% block body_style %}
 display: flex;
-align-items: center;
+align-items: flex-start;
 justify-content: center;
-padding: 0;
+padding: 20px;
+min-height: 100vh;
 {% endblock %}
 
-{% block wrapper_class %}w-full max-w-lg p-4{% endblock %}
-{% block container_class %}border-b-4 border-b-blue-600/20 rounded-[2.5rem]{% endblock %}
+{% block wrapper_class %}w-full max-w-7xl p-4{% endblock %}
+{% block container_class %}border-b-4 border-b-pink-500/20 rounded-[2.5rem]{% endblock %}
 
 {% block extra_styles %}
 :root {
-    --gestion-border-rgb: 56, 189, 248;
-    --gestion-line-start: #38bdf8;
-    --gestion-line-mid: #a855f7;
+    --gestion-border-rgb: 255, 20, 147;
+    --gestion-line-start: #ff1493;
+    --gestion-line-mid: #9D4EDD;
 }
 {% endblock %}
 
 {% block gestion_content %}
-<div class="p-10">
-    <div class="mb-10 text-center">
-        <h1 class="text-3xl font-black uppercase italic tracking-tighter">
-            <span class="text-blue-500">Master</span> Inventory
-        </h1>
-        <p class="text-[10px] font-mono tracking-[0.4em] text-slate-500 mt-1 uppercase">
-            {% trans "Configuración: Módulo de Nuevo Producto" %}
-        </p>
+<div class="flex gap-8 items-start w-full">
+    <!-- PANEL DE CONTROL IZQUIERDO -->
+    <div class="w-72 flex-shrink-0">
+        <div class="space-y-4 sticky top-8">
+            <div class="bg-slate-800/50 rounded-2xl border border-pink-500/30 p-4">
+                <h3 class="text-sm font-black text-pink-400 uppercase tracking-widest mb-3 flex items-center gap-2">
+                    <span class="h-2 w-2 bg-pink-500 rounded-full shadow-[0_0_6px_#ff1493]"></span>
+                    {% trans "Acciones" %}
+                </h3>
+                <div class="space-y-2">
+                    <a href="{% url 'listar_productos' %}" class="block w-full text-center bg-purple-600 hover:bg-purple-500 text-white font-bold py-2 px-3 rounded-lg transition-all text-sm">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 inline mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+                        </svg>
+                        {% trans "Volver" %}
+                    </a>
+                </div>
+            </div>
+
+            <div class="bg-slate-800/50 rounded-2xl border border-pink-500/30 p-4">
+                <h3 class="text-sm font-black text-pink-400 uppercase tracking-widest mb-3 flex items-center gap-2">
+                    <span class="h-2 w-2 bg-pink-500 rounded-full shadow-[0_0_6px_#ff1493]"></span>
+                    {% trans "Información" %}
+                </h3>
+                <div class="space-y-3 text-xs text-slate-400">
+                    <div>
+                        <p class="text-slate-500 uppercase mb-1">{% trans "Formulario" %}</p>
+                        <p>{% trans "Completa todos los campos requeridos" %}</p>
+                    </div>
+                    <div>
+                        <p class="text-slate-500 uppercase mb-1">{% trans "Imagen" %}</p>
+                        <p>{% trans "Formato: JPG, PNG máximo 5MB" %}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
 
-    <form method="post" enctype="multipart/form-data" id="rig-form" class="space-y-6">
-        {% csrf_token %}
-
-        <div id="django-as-p-wrapper">
-            {{ form.as_p }}
+    <!-- FORMULARIO PRINCIPAL CENTRO -->
+    <div class="flex-1 min-w-0">
+        <div class="mb-10 text-center">
+            <h1 class="text-3xl font-black uppercase italic tracking-tighter">
+                <span style="color: #ff1493;">Master</span> Inventory
+            </h1>
+            <p class="text-[10px] font-mono tracking-[0.4em] text-slate-500 mt-1 uppercase">
+                {% trans "Configuración: Módulo de Nuevo Producto" %}
+            </p>
         </div>
 
-        <button type="submit" 
-            class="w-full group relative bg-white text-slate-950 font-black py-4 rounded-2xl flex items-center justify-center gap-3 transition-all hover:bg-blue-400 hover:scale-[1.02] active:scale-95 uppercase tracking-tighter shadow-xl">
-            <span>{% trans "Registrar Producto" %}</span>
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 transition-transform group-hover:rotate-12" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 10V3L4 14h7v7l9-11h-7z" />
-            </svg>
-        </button>
-    </form>
+        <form method="post" enctype="multipart/form-data" id="rig-form" class="space-y-6">
+            {% csrf_token %}
+
+            <div id="django-as-p-wrapper">
+                {{ form.as_p }}
+            </div>
+
+            <button type="submit" 
+                class="w-full group relative text-white font-black py-4 rounded-2xl flex items-center justify-center gap-3 transition-all hover:scale-[1.02] active:scale-95 uppercase tracking-tighter shadow-xl"
+                style="background: linear-gradient(90deg, #ff1493, #9D4EDD);">
+                <span>{% trans "Registrar Producto" %}</span>
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 transition-transform group-hover:rotate-12" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                </svg>
+            </button>
+        </form>
+    </div>
 </div>
 {% endblock %}
 
@@ -59,12 +101,12 @@ padding: 0;
         });
 
         wrapper.querySelectorAll('label').forEach(label => {
-            label.className = "text-[11px] font-black text-slate-400 uppercase tracking-widest flex items-center gap-2 group-focus-within:text-blue-400 transition-colors";
-            label.innerHTML = `<span class="h-1.5 w-1.5 bg-blue-500 rounded-full shadow-[0_0_8px_#3b82f6]"></span>` + label.innerText;
+            label.className = "text-[11px] font-black text-slate-400 uppercase tracking-widest flex items-center gap-2 group-focus-within:text-pink-400 transition-colors";
+            label.innerHTML = `<span class="h-1.5 w-1.5 bg-pink-500 rounded-full shadow-[0_0_8px_#ff1493]"></span>` + label.innerText;
         });
 
         const inputs = wrapper.querySelectorAll('.form-control, input[type="text"], input[type="number"], select, textarea');
-        const techClasses = "w-full bg-slate-900/50 border border-slate-800 rounded-xl px-4 py-4 text-slate-100 font-mono text-sm placeholder-slate-700 transition-all focus:outline-none focus:border-blue-500/50 focus:ring-4 focus:ring-blue-500/5 hover:bg-slate-800/50";
+        const techClasses = "w-full bg-slate-900/50 border border-slate-800 rounded-xl px-4 py-4 text-slate-100 font-mono text-sm placeholder-slate-700 transition-all focus:outline-none focus:border-pink-500/50 focus:ring-4 focus:ring-pink-500/10 hover:bg-slate-800/50";
 
         inputs.forEach(field => {
             field.className = techClasses;
@@ -80,7 +122,7 @@ padding: 0;
         });
 
         wrapper.querySelectorAll('input[type="file"]').forEach(fileInput => {
-            fileInput.className = "w-full text-slate-400 text-sm file:mr-4 file:py-3 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-bold file:bg-blue-600 file:text-white hover:file:bg-blue-500 file:cursor-pointer cursor-pointer";
+            fileInput.className = "w-full text-slate-400 text-sm file:mr-4 file:py-3 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-bold file:bg-pink-600 file:text-white hover:file:bg-pink-500 file:cursor-pointer cursor-pointer";
         });
     });
 </script>

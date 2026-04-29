@@ -11,8 +11,10 @@ from django.contrib.auth.decorators import login_required
 from django.contrib import messages
 from django.utils.translation import gettext as _
 from .models import *
-from .Formularios.auth_forms import RegistroUsuarioForm, TestEmailForm
+from .Formularios.auth_forms import RegistroUsuarioForm, TestEmailForm, PerfilUsuarioForm, PerfilForm
 from .Formularios.empleado_forms import DepartamentoForm, EmpleadoForm, ProductoForm
+from . import utils_logging
+logger = utils_logging.get_logger(__name__)
 
 def index(request):
     """Vista de inicio que redirige según el estado de autenticación"""
@@ -112,8 +114,10 @@ class CreateViewEmpleado(LoginRequiredMixin, CreateView):
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
-        context.setdefault('user_form', UserCreationForm(prefix='user'))
-        context.setdefault('departamento_form', DepartamentoForm(prefix='depto'))
+        if 'user_form' not in context:
+            context['user_form'] = UserCreationForm(prefix='user')
+        if 'departamento_form' not in context:
+            context['departamento_form'] = DepartamentoForm(prefix='depto')
         return context
 
     def post(self, request, *args, **kwargs):
@@ -122,20 +126,28 @@ class CreateViewEmpleado(LoginRequiredMixin, CreateView):
             user_form = UserCreationForm(request.POST, prefix='user')
             departamento_form = DepartamentoForm(prefix='depto')
             form = self.get_form()
+            logger.warning(f"Creando usuario - Form errors: {user_form.errors}")
             if user_form.is_valid():
                 user = user_form.save()
+                logger.info(f"Usuario creado ID: {user.id}")
                 messages.success(request, f'Usuario {user.username} creado correctamente.')
                 return HttpResponseRedirect(f"{self.request.path}?nuevo_user={user.id}")
+            else:
+                messages.error(request, f'Error creando usuario: {list(user_form.errors.values())}')
             return self.render_to_response(self.get_context_data(form=form, user_form=user_form, departamento_form=departamento_form))
 
         if action == 'crear_departamento':
             departamento_form = DepartamentoForm(request.POST, prefix='depto')
             user_form = UserCreationForm(prefix='user')
             form = self.get_form()
+            logger.warning(f"Creando departamento - Form errors: {departamento_form.errors}")
             if departamento_form.is_valid():
                 departamento = departamento_form.save()
+                logger.info(f"Departamento creado ID: {departamento.id}")
                 messages.success(request, f'Departamento {departamento.nombre} creado correctamente.')
                 return HttpResponseRedirect(f"{self.request.path}?nuevo_departamento={departamento.id}")
+            else:
+                messages.error(request, f'Error creando departamento: {list(departamento_form.errors.values())}')
             return self.render_to_response(self.get_context_data(form=form, user_form=user_form, departamento_form=departamento_form))
 
         return super().post(request, *args, **kwargs)
@@ -169,10 +181,14 @@ class UpdateViewEmpleado(LoginRequiredMixin, UpdateView):
             user_form = UserCreationForm(request.POST, prefix='user')
             departamento_form = DepartamentoForm(prefix='depto')
             form = self.get_form()
+            logger.warning(f"Update empleado - Creando usuario errors: {user_form.errors}")
             if user_form.is_valid():
                 user = user_form.save()
+                logger.info(f"Update empleado - Usuario creado ID: {user.id}")
                 messages.success(request, f'Usuario {user.username} creado correctamente.')
                 return HttpResponseRedirect(f"{self.request.path}?nuevo_user={user.id}")
+            else:
+                messages.error(request, f'Error creando usuario UPDATE: {list(user_form.errors.values())}')
             return self.render_to_response(self.get_context_data(form=form, user_form=user_form, departamento_form=departamento_form))
 
         if action == 'crear_departamento':
@@ -180,10 +196,14 @@ class UpdateViewEmpleado(LoginRequiredMixin, UpdateView):
             departamento_form = DepartamentoForm(request.POST, prefix='depto')
             user_form = UserCreationForm(prefix='user')
             form = self.get_form()
+            logger.warning(f"Update empleado - Creando depto errors: {departamento_form.errors}")
             if departamento_form.is_valid():
                 departamento = departamento_form.save()
+                logger.info(f"Update empleado - Depto creado ID: {departamento.id}")
                 messages.success(request, f'Departamento {departamento.nombre} creado correctamente.')
                 return HttpResponseRedirect(f"{self.request.path}?nuevo_departamento={departamento.id}")
+            else:
+                messages.error(request, f'Error creando departamento UPDATE: {list(departamento_form.errors.values())}')
             return self.render_to_response(self.get_context_data(form=form, user_form=user_form, departamento_form=departamento_form))
 
         return super().post(request, *args, **kwargs)
@@ -251,3 +271,50 @@ class DetailViewVenta(LoginRequiredMixin, DetailView):
         context = super().get_context_data(**kwargs)
         context['detalles'] = self.object.detalles.select_related('producto').all()
         return context
+
+
+@login_required
+def perfil_usuario(request):
+    """Vista para mostrar el perfil del usuario"""
+    try:
+        perfil = request.user.perfil
+    except Perfil.DoesNotExist:
+        perfil = Perfil.objects.create(user=request.user)
+    
+    context = {
+        'perfil': perfil,
+        'usuario': request.user,
+    }
+    return render(request, 'perfil/perfil.html', context)
+
+
+@login_required
+def editar_perfil(request):
+    """Vista para editar el perfil del usuario"""
+    try:
+        perfil = request.user.perfil
+    except Perfil.DoesNotExist:
+        perfil = Perfil.objects.create(user=request.user)
+    
+    if request.method == 'POST':
+        usuario_form = PerfilUsuarioForm(request.POST, instance=request.user)
+        perfil_form = PerfilForm(request.POST, request.FILES, instance=perfil)
+        
+        if usuario_form.is_valid() and perfil_form.is_valid():
+            usuario_form.save()
+            perfil_form.save()
+            messages.success(request, _('Tu perfil ha sido actualizado correctamente.'))
+            logger.info(f"Perfil actualizado por usuario: {request.user.username}")
+            return redirect('perfil')
+        else:
+            messages.error(request, _('Por favor, corrige los errores en el formulario.'))
+    else:
+        usuario_form = PerfilUsuarioForm(instance=request.user)
+        perfil_form = PerfilForm(instance=perfil)
+    
+    context = {
+        'usuario_form': usuario_form,
+        'perfil_form': perfil_form,
+        'perfil': perfil,
+    }
+    return render(request, 'perfil/editar_perfil.html', context)

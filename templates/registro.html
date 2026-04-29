@@ -12,21 +12,38 @@
 --auth-line-mid: #a855f7;
 {% endblock %}
 
+{% block extra_styles %}
+.scene {
+    width: 950px !important;
+    height: 575px !important;
+    margin: 0 auto !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+#register-card {
+    border-radius: 20px;
+}
+{% endblock %}
+
 {% block card_id %}register-card{% endblock %}
 {% block card_border %}border-b-cyan-600/20{% endblock %}
+{% block scene_class %}{% endblock %}
+{% block auth_body_padding %}p-6{% endblock %}
 {% block auth_footer %}© 2026 {% trans "Master Inventory | Tech Pro System" %}{% endblock %}
 
 {% block auth_content %}
-<div class="mb-10 text-center">
-    <div class="inline-flex items-center justify-center w-20 h-20 rounded-full bg-cyan-600/20 mb-4 border-2 border-cyan-500/30">
-        <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 text-cyan-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+<div class="mb-6 text-center">
+    <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-cyan-600/20 mb-3 border-2 border-cyan-500/30">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-cyan-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z" />
         </svg>
     </div>
-    <h1 class="text-3xl font-black uppercase italic tracking-tighter">
+    <h1 class="text-2xl font-black uppercase italic tracking-tight">
         <span class="text-cyan-400">{% trans "Crear" %}</span> {% trans "Cuenta" %}
     </h1>
-    <p class="text-[10px] font-mono tracking-[0.4em] text-slate-500 mt-1 uppercase">
+    <p class="text-[10px] font-mono tracking-[0.32em] text-slate-500 mt-1 uppercase">
         {% trans "Registro de Nuevo Usuario" %}
     </p>
 
@@ -34,13 +51,13 @@
 
 {% if messages %}
     {% for message in messages %}
-    <div class="mb-4 p-4 bg-{% if message.tags == 'error' %}red{% else %}green{% endif %}-900/30 border border-{% if message.tags == 'error' %}red{% else %}green{% endif %}-700 rounded-xl text-{% if message.tags == 'error' %}red{% else %}green{% endif %}-400 text-sm">
+    <div class="mb-3 p-3 bg-{% if message.tags == 'error' %}red{% else %}green{% endif %}-900/30 border border-{% if message.tags == 'error' %}red{% else %}green{% endif %}-700 rounded-xl text-{% if message.tags == 'error' %}red{% else %}green{% endif %}-400 text-xs">
         {{ message }}
     </div>
     {% endfor %}
 {% endif %}
 
-<form method="post" id="rig-form" class="space-y-5">
+<form method="post" id="rig-form" class="space-y-4">
     {% csrf_token %}
 
     <div id="django-as-p-wrapper">
@@ -48,7 +65,7 @@
     </div>
 
     <button type="submit" 
-        class="w-full group relative bg-gradient-to-r from-cyan-600 to-blue-600 text-white font-black py-4 rounded-2xl flex items-center justify-center gap-3 transition-all hover:from-cyan-500 hover:to-blue-500 hover:scale-[1.02] active:scale-95 uppercase tracking-tighter shadow-xl shadow-cyan-600/20">
+        class="w-full group relative bg-gradient-to-r from-cyan-600 to-blue-600 text-white font-black py-3 rounded-2xl flex items-center justify-center gap-3 transition-all hover:from-cyan-500 hover:to-blue-500 hover:scale-[1.02] active:scale-95 uppercase tracking-tighter shadow-xl shadow-cyan-600/20">
         <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" />
         </svg>
@@ -56,7 +73,7 @@
     </button>
 </form>
 
-<div class="relative my-6">
+<div class="relative my-5">
     <div class="absolute inset-0 flex items-center">
         <div class="w-full border-t border-slate-700"></div>
     </div>
@@ -66,7 +83,7 @@
 </div>
 
 <div class="text-center">
-    <p class="text-sm text-slate-400 mb-3">{% trans "¿Ya tienes una cuenta?" %}</p>
+    <p class="text-xs text-slate-400 mb-2">{% trans "¿Ya tienes una cuenta?" %}</p>
     <a href="{% url 'login' %}" 
        class="inline-flex items-center gap-2 text-cyan-400 hover:text-cyan-300 font-semibold transition-colors group">
         <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 transition-transform group-hover:-translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">

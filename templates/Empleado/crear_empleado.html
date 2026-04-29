@@ -3,103 +3,123 @@
 
 {% block body_style %}
 display: flex;
-align-items: center;
+align-items: flex-start;
 justify-content: center;
-padding: 0;
+padding: 20px;
+min-height: 100vh;
 {% endblock %}
 
-{% block wrapper_class %}w-full max-w-lg p-4{% endblock %}
-{% block container_class %}border-b-4 border-b-blue-600/20 rounded-[2.5rem]{% endblock %}
+{% block wrapper_class %}w-full max-w-7xl p-4{% endblock %}
+{% block container_class %}border-b-4 border-b-pink-500/20 rounded-[2.5rem]{% endblock %}
 
 {% block extra_styles %}
 :root {
-    --gestion-border-rgb: 56, 189, 248;
-    --gestion-line-start: #38bdf8;
-    --gestion-line-mid: #a855f7;
+    --gestion-border-rgb: 255, 20, 147;
+    --gestion-line-start: #ff1493;
+    --gestion-line-mid: #9D4EDD;
 }
 {% endblock %}
 
 {% block gestion_content %}
-<div class="p-10">
+<div class="p-8">
     <div class="mb-10 text-center">
-        <h1 class="text-2xl sm:text-3xl font-black uppercase italic tracking-tighter">
-            <span class="text-blue-500">Master</span> Inventory
+        <h1 class="text-3xl font-black uppercase italic tracking-tighter">
+            <span class="text-pink-500" style="color: #ff1493;">Master</span> Inventory
         </h1>
-        <p class="text-[9px] sm:text-[10px] font-mono tracking-[0.3em] sm:tracking-[0.4em] text-slate-500 mt-1 uppercase">
+        <p class="text-[10px] font-mono tracking-[0.4em] text-slate-500 mt-1 uppercase">
             {% trans "Configuración: Módulo de Nuevo Empleado" %}
         </p>
     </div>
 
-    <form method="post" id="rig-form" class="space-y-6">
-        {% csrf_token %}
+    <div class="flex gap-8 items-start w-full">
+        <!-- PANEL DE CONTROL IZQUIERDO -->
+        <div class="w-72 flex-shrink-0">
+            <div class="space-y-4 sticky top-8">
+            <!-- CREAR USUARIO -->
+            <form method="post" class="rounded-2xl border border-pink-500/30 bg-slate-900/50 p-4 space-y-3 hover:bg-slate-900/70 transition-all">
+                {% csrf_token %}
+                <input type="hidden" name="action" value="crear_usuario">
+                <h3 class="text-[11px] font-black text-pink-400 uppercase tracking-widest flex items-center gap-2">
+                    <span class="h-2 w-2 bg-pink-500 rounded-full shadow-[0_0_6px_#ff1493]"></span>
+                    {% trans "Crear Usuario" %}
+                </h3>
 
-        <div id="django-as-p-wrapper">
-            {{ form.as_p }}
+                {% if user_form.non_field_errors %}
+                    <div class="text-xs text-red-400 p-2 bg-red-500/10 border border-red-500/30 rounded-lg mb-2">
+                        <strong>⚠️ Errores:</strong> {{ user_form.non_field_errors }}
+                    </div>
+                {% endif %}
+
+                <div class="space-y-2">
+                    <label class="text-[9px] text-slate-400 uppercase tracking-[0.2em]">Usuario</label>
+                    {{ user_form.username }}
+                    {% if user_form.username.errors %}<p class="text-xs text-red-300">{{ user_form.username.errors|striptags }}</p>{% endif %}
+                </div>
+
+                <div class="space-y-2">
+                    <label class="text-[9px] text-slate-400 uppercase tracking-[0.2em]">Contraseña</label>
+                    {{ user_form.password1 }}
+                    {% if user_form.password1.errors %}<p class="text-xs text-red-300">{{ user_form.password1.errors|striptags }}</p>{% endif %}
+                </div>
+
+                <div class="space-y-2">
+                    <label class="text-[9px] text-slate-400 uppercase tracking-[0.2em]">{% trans "Confirmar Contraseña" %}</label>
+                    {{ user_form.password2 }}
+                    {% if user_form.password2.errors %}<p class="text-xs text-red-300">{{ user_form.password2.errors|striptags }}</p>{% endif %}
+                </div>
+
+                <button type="submit" class="w-full rounded-xl bg-pink-600 hover:bg-pink-500 text-white font-bold py-2 px-3 text-xs transition-all shadow-lg hover:shadow-pink-500/20">
+                    {% trans "Crear Usuario" %}
+                </button>
+            </form>
+
+            <!-- CREAR DEPARTAMENTO -->
+            <form method="post" class="rounded-2xl border border-purple-500/30 bg-slate-900/50 p-4 space-y-3 hover:bg-slate-900/70 transition-all">
+                {% csrf_token %}
+                <input type="hidden" name="action" value="crear_departamento">
+                <h3 class="text-[11px] font-black text-purple-400 uppercase tracking-widest flex items-center gap-2">
+                    <span class="h-2 w-2 bg-purple-500 rounded-full shadow-[0_0_6px_#9D4EDD]"></span>
+                    {% trans "Crear Departamento" %}
+                </h3>
+
+                <div class="space-y-2">
+                    <label class="text-[9px] text-slate-400 uppercase tracking-[0.2em]">Nombre</label>
+                    {{ departamento_form.nombre }}
+                    {% if departamento_form.nombre.errors %}<p class="text-xs text-red-300">{{ departamento_form.nombre.errors|striptags }}</p>{% endif %}
+                </div>
+
+                <div class="space-y-2">
+                    <label class="text-[9px] text-slate-400 uppercase tracking-[0.2em]">Descripción</label>
+                    {{ departamento_form.descripcion }}
+                    {% if departamento_form.descripcion.errors %}<p class="text-xs text-red-300">{{ departamento_form.descripcion.errors|striptags }}</p>{% endif %}
+                </div>
+
+                <button type="submit" class="w-full rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-bold py-2 px-3 text-xs transition-all shadow-lg hover:shadow-purple-500/20">
+                    {% trans "Crear Departamento" %}
+                </button>
+            </form>
+            </div>
         </div>
 
-        <button type="submit" 
-            class="w-full group relative bg-white text-slate-950 text-sm font-black py-3 rounded-2xl flex items-center justify-center gap-2 transition-all hover:bg-blue-400 hover:scale-[1.02] active:scale-95 uppercase tracking-tighter shadow-xl">
-            <span>{% trans "Registrar Empleado" %}</span>
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 transition-transform group-hover:rotate-12" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 10V3L4 14h7v7l9-11h-7z" />
-            </svg>
-        </button>
-    </form>
+        <!-- FORMULARIO PRINCIPAL CENTRO -->
+        <div class="flex-1 min-w-0">
+            <form method="post" id="rig-form" class="space-y-6">
+                {% csrf_token %}
 
-    <div class="mt-8 grid grid-cols-1 gap-3 md:grid-cols-2 md:gap-4">
-        <form method="post" class="rounded-2xl border border-slate-800/80 bg-slate-900/30 p-3 space-y-2">
-            {% csrf_token %}
-            <input type="hidden" name="action" value="crear_usuario">
-            <h3 class="text-[11px] font-black text-slate-400 uppercase tracking-widest">{% trans "Crear Usuario desde aquí" %}</h3>
+                <div id="django-as-p-wrapper">
+                    {{ form.as_p }}
+                </div>
 
-            {% if user_form.non_field_errors %}
-                <div class="text-xs text-red-300">{{ user_form.non_field_errors }}</div>
-            {% endif %}
-
-            <div class="space-y-2">
-                <label for="{{ user_form.username.id_for_label }}" class="text-[10px] text-slate-500 uppercase tracking-[0.2em]">Usuario</label>
-                {{ user_form.username }}
-                {% if user_form.username.errors %}<p class="text-xs text-red-300">{{ user_form.username.errors|striptags }}</p>{% endif %}
-            </div>
-
-            <div class="space-y-2">
-                <label for="{{ user_form.password1.id_for_label }}" class="text-[10px] text-slate-500 uppercase tracking-[0.2em]">Contraseña</label>
-                {{ user_form.password1 }}
-                {% if user_form.password1.errors %}<p class="text-xs text-red-300">{{ user_form.password1.errors|striptags }}</p>{% endif %}
-            </div>
-
-            <div class="space-y-2">
-                <label for="{{ user_form.password2.id_for_label }}" class="text-[10px] text-slate-500 uppercase tracking-[0.2em]">{% trans "Confirmar contraseña" %}</label>
-                {{ user_form.password2 }}
-                {% if user_form.password2.errors %}<p class="text-xs text-red-300">{{ user_form.password2.errors|striptags }}</p>{% endif %}
-            </div>
-
-            <button type="submit" class="w-full rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold py-2 px-3 text-xs transition-all">
-                {% trans "Crear Usuario" %}
-            </button>
-        </form>
-
-        <form method="post" class="rounded-2xl border border-slate-800/80 bg-slate-900/30 p-3 space-y-2">
-            {% csrf_token %}
-            <input type="hidden" name="action" value="crear_departamento">
-            <h3 class="text-[11px] font-black text-slate-400 uppercase tracking-widest">{% trans "Crear Departamento desde aquí" %}</h3>
-
-            <div class="space-y-2">
-                <label for="{{ departamento_form.nombre.id_for_label }}" class="text-[10px] text-slate-500 uppercase tracking-[0.2em]">Nombre</label>
-                {{ departamento_form.nombre }}
-                {% if departamento_form.nombre.errors %}<p class="text-xs text-red-300">{{ departamento_form.nombre.errors|striptags }}</p>{% endif %}
-            </div>
-
-            <div class="space-y-2">
-                <label for="{{ departamento_form.descripcion.id_for_label }}" class="text-[10px] text-slate-500 uppercase tracking-[0.2em]">Descripción</label>
-                {{ departamento_form.descripcion }}
-                {% if departamento_form.descripcion.errors %}<p class="text-xs text-red-300">{{ departamento_form.descripcion.errors|striptags }}</p>{% endif %}
-            </div>
-
-            <button type="submit" class="w-full rounded-xl bg-slate-700 hover:bg-slate-600 text-white font-bold py-2 px-3 text-xs transition-all">
-                Crear Departamento
-            </button>
-        </form>
+                <button type="submit" 
+                    class="w-full group relative bg-gradient-to-r from-pink-500 to-purple-500 text-white font-black py-4 rounded-2xl flex items-center justify-center gap-3 transition-all hover:from-pink-600 hover:to-purple-600 hover:scale-[1.02] active:scale-95 uppercase tracking-tighter shadow-xl"
+                    style="background: linear-gradient(90deg, #ff1493, #9D4EDD);">
+                    <span>{% trans "Registrar Empleado" %}</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 transition-transform group-hover:rotate-12" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                    </svg>
+                </button>
+            </form>
+        </div>
     </div>
 </div>
 {% endblock %}
@@ -115,12 +135,12 @@ padding: 0;
         });
 
         wrapper.querySelectorAll('label').forEach(label => {
-            label.className = "text-[11px] font-black text-slate-400 uppercase tracking-widest flex items-center gap-2 group-focus-within:text-blue-400 transition-colors";
-            label.innerHTML = `<span class="h-1.5 w-1.5 bg-blue-500 rounded-full shadow-[0_0_8px_#3b82f6]"></span>` + label.innerText;
+            label.className = "text-[11px] font-black text-slate-400 uppercase tracking-widest flex items-center gap-2 group-focus-within:text-pink-400 transition-colors";
+            label.innerHTML = `<span class="h-1.5 w-1.5 bg-pink-500 rounded-full shadow-[0_0_8px_#ff1493]"></span>` + label.innerText;
         });
 
         const inputs = wrapper.querySelectorAll('.form-control, input, select');
-        const techClasses = "w-full bg-slate-900/50 border border-slate-800 rounded-xl px-4 py-4 text-slate-100 font-mono text-sm placeholder-slate-700 transition-all focus:outline-none focus:border-blue-500/50 focus:ring-4 focus:ring-blue-500/5 hover:bg-slate-800/50";
+        const techClasses = "w-full bg-slate-900/50 border border-slate-800 rounded-xl px-4 py-4 text-slate-100 font-mono text-sm placeholder-slate-700 transition-all focus:outline-none focus:border-pink-500/50 focus:ring-4 focus:ring-pink-500/10 hover:bg-slate-800/50";
 
         inputs.forEach(field => {
             field.className = techClasses;

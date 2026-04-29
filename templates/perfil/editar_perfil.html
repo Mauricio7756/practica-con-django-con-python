@@ -1,0 +1,233 @@
+{% extends 'base_gestion_3d.html' %}
+{% load i18n %}
+
+{% block body_style %}
+display: flex;
+align-items: flex-start;
+justify-content: center;
+padding: 20px;
+min-height: 100vh;
+{% endblock %}
+
+{% block wrapper_class %}w-full max-w-4xl p-4{% endblock %}
+{% block container_class %}border-b-4 border-b-blue-600/20 rounded-[2.5rem]{% endblock %}
+
+{% block extra_styles %}
+:root {
+    --gestion-border-rgb: 56, 189, 248;
+    --gestion-line-start: #38bdf8;
+    --gestion-line-mid: #a855f7;
+}
+
+.form-control {
+    background: rgba(30, 41, 59, 0.5);
+    border: 1px solid rgba(148, 163, 184, 0.3);
+    color: white;
+    padding: 10px 12px;
+    border-radius: 8px;
+    transition: all 0.3s;
+}
+
+.form-control:focus {
+    background: rgba(30, 41, 59, 0.8);
+    border-color: rgba(56, 189, 248, 0.6);
+    outline: none;
+}
+
+.form-control::placeholder {
+    color: rgba(148, 163, 184, 0.5);
+}
+{% endblock %}
+
+{% block gestion_content %}
+<div class="p-8 w-full">
+    <!-- HEADER -->
+    <div class="mb-10">
+        <div class="flex items-center justify-between mb-6">
+            <div>
+                <h1 class="text-4xl font-black uppercase italic tracking-tighter">
+                    <span style="color: #38bdf8;">Master</span> Profile
+                </h1>
+                <p class="text-xs font-mono tracking-[0.4em] text-slate-500 mt-1 uppercase">
+                    {% trans "Editar Configuración de Perfil" %}
+                </p>
+            </div>
+            <a href="{% url 'perfil' %}" class="bg-blue-600 hover:bg-blue-500 text-white font-bold py-2 px-4 rounded-lg transition-all">
+                {% trans "Volver" %}
+            </a>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <!-- PANEL IZQUIERDO - INFORMACIÓN -->
+        <div class="lg:col-span-1">
+            <div class="bg-slate-800/50 rounded-2xl border border-blue-500/30 p-6 sticky top-8">
+                <h3 class="text-sm font-black text-blue-400 uppercase tracking-widest mb-4 flex items-center gap-2">
+                    <span class="h-2 w-2 bg-blue-500 rounded-full shadow-[0_0_6px_#38bdf8]"></span>
+                    {% trans "Ayuda" %}
+                </h3>
+
+                <div class="space-y-4 text-sm text-slate-300">
+                    <div class="bg-slate-900/50 rounded-lg p-3">
+                        <p class="font-semibold text-blue-300 mb-2">📸 {% trans "Foto de Perfil" %}</p>
+                        <p class="text-xs">{% trans "Sube una imagen cuadrada para mejor resultado. (JPG, PNG, máx 5MB)" %}</p>
+                    </div>
+
+                    <div class="bg-slate-900/50 rounded-lg p-3">
+                        <p class="font-semibold text-blue-300 mb-2">📝 {% trans "Información Personal" %}</p>
+                        <p class="text-xs">{% trans "Mantén tu información actualizada para que otros te puedan contactar." %}</p>
+                    </div>
+
+                    <div class="bg-slate-900/50 rounded-lg p-3">
+                        <p class="font-semibold text-blue-300 mb-2">✨ {% trans "Biografía" %}</p>
+                        <p class="text-xs">{% trans "Máximo 500 caracteres. Cuenta algo sobre ti." %}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PANEL DERECHO - FORMULARIOS -->
+        <div class="lg:col-span-2">
+            <form method="post" enctype="multipart/form-data" class="space-y-6">
+                {% csrf_token %}
+
+                <!-- INFORMACIÓN DEL USUARIO -->
+                <div class="bg-slate-800/50 rounded-2xl border border-blue-500/30 p-6">
+                    <h3 class="text-lg font-black text-blue-400 uppercase tracking-widest mb-6 flex items-center gap-2">
+                        <span class="h-3 w-3 bg-blue-500 rounded-full shadow-[0_0_8px_#38bdf8]"></span>
+                        {% trans "Información de Cuenta" %}
+                    </h3>
+
+                    <div class="space-y-4">
+                        <!-- Nombre -->
+                        <div>
+                            <label for="id_first_name" class="block text-sm font-semibold text-slate-300 mb-2">
+                                {{ usuario_form.first_name.label }}
+                            </label>
+                            {{ usuario_form.first_name }}
+                        </div>
+
+                        <!-- Apellido -->
+                        <div>
+                            <label for="id_last_name" class="block text-sm font-semibold text-slate-300 mb-2">
+                                {{ usuario_form.last_name.label }}
+                            </label>
+                            {{ usuario_form.last_name }}
+                        </div>
+
+                        <!-- Email -->
+                        <div>
+                            <label for="id_email" class="block text-sm font-semibold text-slate-300 mb-2">
+                                {{ usuario_form.email.label }} *
+                            </label>
+                            {{ usuario_form.email }}
+                            {% if usuario_form.email.errors %}
+                            <p class="text-red-400 text-xs mt-1">{{ usuario_form.email.errors.0 }}</p>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+
+                <!-- INFORMACIÓN DE PERFIL -->
+                <div class="bg-slate-800/50 rounded-2xl border border-blue-500/30 p-6">
+                    <h3 class="text-lg font-black text-blue-400 uppercase tracking-widest mb-6 flex items-center gap-2">
+                        <span class="h-3 w-3 bg-blue-500 rounded-full shadow-[0_0_8px_#38bdf8]"></span>
+                        {% trans "Información Adicional" %}
+                    </h3>
+
+                    <div class="space-y-4">
+                        <!-- Foto de Perfil -->
+                        <div>
+                            <label for="id_foto_perfil" class="block text-sm font-semibold text-slate-300 mb-2">
+                                {{ perfil_form.foto_perfil.label }}
+                            </label>
+                            <div class="flex gap-4 items-start">
+                                {% if perfil.foto_perfil %}
+                                <div class="flex-shrink-0">
+                                    <img src="{{ perfil.foto_perfil.url }}" alt="Foto actual" class="w-20 h-20 rounded-full object-cover border-2 border-blue-500/50">
+                                </div>
+                                {% endif %}
+                                <div class="flex-1">
+                                    {{ perfil_form.foto_perfil }}
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Teléfono -->
+                        <div>
+                            <label for="id_telefono" class="block text-sm font-semibold text-slate-300 mb-2">
+                                {{ perfil_form.telefono.label }}
+                            </label>
+                            {{ perfil_form.telefono }}
+                        </div>
+
+                        <!-- Empresa -->
+                        <div>
+                            <label for="id_empresa" class="block text-sm font-semibold text-slate-300 mb-2">
+                                {{ perfil_form.empresa.label }}
+                            </label>
+                            {{ perfil_form.empresa }}
+                        </div>
+
+                        <!-- Ubicación -->
+                        <div>
+                            <label for="id_ubicacion" class="block text-sm font-semibold text-slate-300 mb-2">
+                                {{ perfil_form.ubicacion.label }}
+                            </label>
+                            {{ perfil_form.ubicacion }}
+                        </div>
+
+                        <!-- Sitio Web -->
+                        <div>
+                            <label for="id_sitio_web" class="block text-sm font-semibold text-slate-300 mb-2">
+                                {{ perfil_form.sitio_web.label }}
+                            </label>
+                            {{ perfil_form.sitio_web }}
+                        </div>
+
+                        <!-- Biografía -->
+                        <div>
+                            <label for="id_bio" class="block text-sm font-semibold text-slate-300 mb-2">
+                                {{ perfil_form.bio.label }}
+                                <span class="text-xs text-slate-500">(<span id="bio-count">0</span>/500)</span>
+                            </label>
+                            {{ perfil_form.bio }}
+                        </div>
+                    </div>
+                </div>
+
+                <!-- BOTONES DE ACCIÓN -->
+                <div class="flex gap-4">
+                    <button type="submit" class="flex-1 group relative bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-500 hover:to-cyan-500 text-white font-black py-4 rounded-2xl flex items-center justify-center gap-3 transition-all hover:scale-[1.02] active:scale-95 uppercase tracking-tighter shadow-xl">
+                        <span>{% trans "Guardar Cambios" %}</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+                        </svg>
+                    </button>
+                    <a href="{% url 'perfil' %}" class="flex-1 group relative bg-slate-700 hover:bg-slate-600 text-slate-300 font-black py-4 rounded-2xl flex items-center justify-center gap-3 transition-all hover:scale-[1.02] active:scale-95 uppercase tracking-tighter shadow-xl">
+                        <span>{% trans "Cancelar" %}</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Script para contar caracteres de la biografía -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const bioField = document.getElementById('id_bio');
+    const bioCount = document.getElementById('bio-count');
+    
+    function updateBioCount() {
+        bioCount.textContent = bioField.value.length;
+    }
+    
+    bioField.addEventListener('input', updateBioCount);
+    updateBioCount();
+});
+</script>
+{% endblock %}
